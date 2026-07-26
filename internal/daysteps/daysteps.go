@@ -1,7 +1,13 @@
 package daysteps
 
 import (
+	"errors"
+	"fmt"
+	"strconv"
+	"strings"
 	"time"
+
+	"github.com/Yandex-Practicum/tracker/internal/spentcalories"
 )
 
 const (
@@ -12,9 +18,69 @@ const (
 )
 
 func parsePackage(data string) (int, time.Duration, error) {
-	// TODO: реализовать функцию
+	// Разбиваем строку на части по пробелам
+	dataParts := strings.Fields(data)
+
+	//Проверяем, чтобы длина слайса была равна 2
+	if len(dataParts) != 2 {
+		return 0, 0, errors.New("Неправильное количество данных. Ожидается: Шаги, Время прогулки")
+	}
+
+	stepsText := dataParts[0]
+	durationText := dataParts[1]
+
+	// Конвертация шагов в int
+	steps, err := strconv.Atoi(stepsText)
+	if err != nil {
+		// Добавляем контекст: что именно не получилось распарсить
+		return 0, 0, fmt.Errorf("не удалось получить количество шагов")
+	}
+
+	if steps == 0 {
+		return 0, 0, fmt.Errorf("Количество шагов должно быть больше нуля")
+	}
+
+	// Конвертация duration в time.Duration
+	duration, err := time.ParseDuration(durationText)
+	if err != nil {
+		return 0, 0, fmt.Errorf("не удалось получить длительность: %v", err)
+	}
+
+	// Всё успешно — возвращаем данные
+	return steps, duration, nil
 }
 
 func DayActionInfo(data string, weight, height float64) string {
-	// TODO: реализовать функцию
+
+	//Разбиваем строку на части по пробелам используя parsePackage()
+	steps, duration, err := parsePackage(data)
+
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+
+	if steps == 0 {
+		return ""
+	}
+
+	distance := float64(steps) * stepLength
+
+	distance /= float64(mInKm)
+
+	// Используем функцию WalkingSpentCalories из пакета spentcalories для вычисления калорий
+
+	calories, err := spentcalories.WalkingSpentCalories(steps, weight, height, duration)
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+
+	return fmt.Sprintf(
+		"Количество шагов: %d.\n Дистанция составила %.2f км.\n Вы сожгли %.2f ккал.",
+		steps,
+		distance,
+		calories,
+	)
+
 }
