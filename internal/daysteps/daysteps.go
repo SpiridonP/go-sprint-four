@@ -33,11 +33,11 @@ func parsePackage(data string) (int, time.Duration, error) {
 	steps, err := strconv.Atoi(stepsText)
 	if err != nil {
 		// Добавляем контекст: что именно не получилось распарсить
-		return 0, 0, fmt.Errorf("не удалось получить количество шагов")
+		return 0, 0, errors.New("не удалось получить количество шагов")
 	}
 
 	if steps == 0 {
-		return 0, 0, fmt.Errorf("Количество шагов должно быть больше нуля")
+		return 0, 0, errors.New("Количество шагов должно быть больше нуля")
 	}
 
 	// Конвертация duration в time.Duration
@@ -77,7 +77,7 @@ func DayActionInfo(data string, weight, height float64) string {
 	}
 
 	return fmt.Sprintf(
-		"Количество шагов: %d.\n Дистанция составила %.2f км.\n Вы сожгли %.2f ккал.",
+		"Количество шагов: %d\nДистанция составила %.2f км.\n Вы сожгли %.2f ккал.\n",
 		steps,
 		distance,
 		calories,
