@@ -3,6 +3,7 @@ package daysteps
 import (
 	"errors"
 	"fmt"
+	"log"
 	"strconv"
 	"strings"
 	"time"
@@ -60,6 +61,7 @@ func DayActionInfo(data string, weight, height float64) string {
 	steps, duration, err := parsePackage(data)
 
 	if err != nil {
+		log.Println(err)
 		return ""
 	}
 
@@ -68,20 +70,20 @@ func DayActionInfo(data string, weight, height float64) string {
 	}
 
 	distance := float64(steps) * stepLength
-
-	distance /= float64(mInKm)
+	distanceKm := distance / float64(mInKm)
 
 	// Используем функцию WalkingSpentCalories из пакета spentcalories для вычисления калорий
 
 	calories, err := spentcalories.WalkingSpentCalories(steps, weight, height, duration)
 	if err != nil {
+		log.Println(err)
 		return ""
 	}
 
 	return fmt.Sprintf(
 		"Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.\n",
 		steps,
-		distance,
+		distanceKm,
 		calories,
 	)
 
