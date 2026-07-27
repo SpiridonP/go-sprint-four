@@ -19,7 +19,7 @@ const (
 
 func parsePackage(data string) (int, time.Duration, error) {
 	// Разбиваем строку на части по пробелам
-	dataParts := strings.Fields(data)
+	dataParts := strings.Split(data, ",")
 
 	//Проверяем, чтобы длина слайса была равна 2
 	if len(dataParts) != 2 {
@@ -60,7 +60,6 @@ func DayActionInfo(data string, weight, height float64) string {
 	steps, duration, err := parsePackage(data)
 
 	if err != nil {
-		fmt.Println(err)
 		return ""
 	}
 
@@ -76,7 +75,6 @@ func DayActionInfo(data string, weight, height float64) string {
 
 	calories, err := spentcalories.WalkingSpentCalories(steps, weight, height, duration)
 	if err != nil {
-		fmt.Println(err)
 		return ""
 	}
 
