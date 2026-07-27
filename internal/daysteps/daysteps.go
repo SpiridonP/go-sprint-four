@@ -19,7 +19,7 @@ const (
 
 func parsePackage(data string) (int, time.Duration, error) {
 	// Разбиваем строку на части по пробелам
-	dataParts := strings.Fields(data)
+	dataParts := strings.Split(data, ",")
 
 	//Проверяем, чтобы длина слайса была равна 2
 	if len(dataParts) != 2 {
@@ -36,7 +36,7 @@ func parsePackage(data string) (int, time.Duration, error) {
 		return 0, 0, errors.New("не удалось получить количество шагов")
 	}
 
-	if steps == 0 {
+	if steps <= 0 {
 		return 0, 0, errors.New("Количество шагов должно быть больше нуля")
 	}
 
