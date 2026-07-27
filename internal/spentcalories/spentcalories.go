@@ -122,7 +122,7 @@ func TrainingInfo(data string, weight, height float64) (string, error) {
 	}
 
 	result := fmt.Sprintf(
-		"Тип тренировки: %s\n Длительность: %.2f ч.\n Дистанция: %.2f км.\n Скорость: %.2f км/ч\n Сожгли калорий: %.2f",
+		"Тип тренировки: %s\n Длительность: %.2f ч.\n Дистанция: %.2f км.\n Скорость: %.2f км/ч\n Сожгли калорий: %.2f\n",
 		activity,
 		duration.Hours(),
 		dist,
