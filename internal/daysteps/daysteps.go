@@ -46,6 +46,10 @@ func parsePackage(data string) (int, time.Duration, error) {
 		return 0, 0, fmt.Errorf("не удалось получить длительность: %v", err)
 	}
 
+	if duration <=0 {
+		return 0, 0, errors.New("Длительность не можен быть меньше или равна нулю")
+	}
+
 	// Всё успешно — возвращаем данные
 	return steps, duration, nil
 }
