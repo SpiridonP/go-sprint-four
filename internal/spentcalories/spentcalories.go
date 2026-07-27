@@ -34,6 +34,10 @@ func parseTraining(data string) (int, string, time.Duration, error) {
 		return 0, "", 0, errors.New("Некорректные данные для шагов")
 	}
 
+	if stepsCount <= 0 {
+		return 0, "", 0, errors.New("Количество шагов должно быть больше нуля")
+	}
+
 	activity := dataParts[1]
 
 	strDuration := dataParts[2]
@@ -41,6 +45,10 @@ func parseTraining(data string) (int, string, time.Duration, error) {
 
 	if err != nil {
 		return 0, "", 0, errors.New("Некорректные данные для продолжительности активности")
+	}
+
+	if duration <= 0 {
+		return 0, "", 0, errors.New("Продолжительность активности должна быть больше нуля")
 	}
 
 	return stepsCount, activity, duration, nil
@@ -128,8 +136,8 @@ func TrainingInfo(data string, weight, height float64) (string, error) {
 
 func RunningSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
 
-	if steps < 0 {
-		return 0, errors.New("количество шагов не может быть отрицательным")
+	if steps <= 0 {
+		return 0, errors.New("количество шагов не может быть отрицательным или равным нулю")
 	}
 	if weight <= 0 {
 		return 0, errors.New("вес не может быть отрицательным или равным нулю")
@@ -154,8 +162,8 @@ func RunningSpentCalories(steps int, weight, height float64, duration time.Durat
 
 func WalkingSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
 
-	if steps < 0 {
-		return 0, errors.New("количество шагов не может быть отрицательным")
+	if steps <= 0 {
+		return 0, errors.New("количество шагов не может быть отрицательным или равным нулю")
 	}
 	if weight <= 0 {
 		return 0, errors.New("вес не может быть отрицательным или равным нулю")
